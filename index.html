@@ -1,6 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Google Consent Mode v2 (Default) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function() {
+      var savedConsent = null;
+      try { savedConsent = localStorage.getItem('ocs_cookie_consent'); } catch (e) {}
+      var analyticsState = savedConsent === 'granted' ? 'granted' : 'denied';
+      gtag('consent', 'default', {
+        ad_storage: analyticsState,
+        ad_user_data: analyticsState,
+        ad_personalization: analyticsState,
+        analytics_storage: analyticsState,
+        functionality_storage: 'granted',
+        security_storage: 'granted',
+        wait_for_update: 500
+      });
+    })();
+  </script>
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -397,7 +416,10 @@
       </div>
       <div class="footer-bottom">
         <p>&copy; 2026 Old City Spa. All rights reserved.</p>
-        <p>Baku, Azerbaijan</p>
+        <div class="footer-bottom-right">
+          <button type="button" class="cookie-settings-link" id="openCookieSettings">Cookie Settings</button>
+          <p>Baku, Azerbaijan</p>
+        </div>
       </div>
     </div>
   </footer>
@@ -409,6 +431,20 @@
       <img src="" alt="" class="lightbox-img">
     </div>
   </div>
+
+  <!-- Cookie Consent Banner -->
+  <aside id="cookieBanner" class="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie consent" hidden>
+    <div class="cookie-banner-content">
+      <div class="cookie-banner-text">
+        <h3 class="cookie-banner-title">We Value Your Privacy</h3>
+        <p class="cookie-banner-desc">We use essential cookies to keep our site running smoothly and analytics cookies to understand how visitors use Old City Spa and improve your experience.</p>
+      </div>
+      <div class="cookie-banner-actions">
+        <button type="button" id="cookieDecline" class="cookie-btn cookie-btn-secondary">Essential Only</button>
+        <button type="button" id="cookieAccept" class="cookie-btn cookie-btn-primary">Accept All</button>
+      </div>
+    </div>
+  </aside>
 
   <script src="app.js"></script>
 </body>

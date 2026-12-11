@@ -110,4 +110,100 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  // Cookie Consent Banner & Google Consent Mode v2
+  const cookieBanner = document.getElementById('cookieBanner');
+  const cookieAccept = document.getElementById('cookieAccept');
+  const cookieDecline = document.getElementById('cookieDecline');
+  const openCookieSettings = document.getElementById('openCookieSettings');
+  const CONSENT_STORAGE_KEY = 'ocs_cookie_consent';
+
+  const getStoredConsent = () => {
+    try {
+      return localStorage.getItem(CONSENT_STORAGE_KEY);
+    } catch (e) {
+      return null;
+    }
+  };
+
+  const saveConsent = (status) => {
+    try {
+      localStorage.setItem(CONSENT_STORAGE_KEY, status);
+    } catch (e) {
+      // Ignore storage errors in restricted browsing modes
+    }
+  };
+
+  const applyConsent = (status) => {
+    const state = status === 'granted' ? 'granted' : 'denied';
+    window.dataLayer = window.dataLayer || [];
+    if (typeof window.gtag === 'function') {
+      window.gtag('consent', 'update', {
+        ad_storage: state,
+        ad_user_data: state,
+        ad_personalization: state,
+        analytics_storage: state
+      });
+    } else {
+      window.dataLayer.push('consent', 'update', {
+        ad_storage: state,
+        ad_user_data: state,
+        ad_personalization: state,
+        analytics_storage: state
+      });
+    }
+    window.dataLayer.push({
+      event: 'cookie_consent_update',
+      cookie_consent: state
+    });
+  };
+
+  const showCookieBanner = () => {
+    if (!cookieBanner) return;
+    cookieBanner.hidden = false;
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        cookieBanner.classList.add('visible');
+      });
+    });
+  };
+
+  const hideCookieBanner = () => {
+    if (!cookieBanner) return;
+    cookieBanner.classList.remove('visible');
+    setTimeout(() => {
+      if (!cookieBanner.classList.contains('visible')) {
+        cookieBanner.hidden = true;
+      }
+    }, 350);
+  };
+
+  if (cookieBanner) {
+    const storedConsent = getStoredConsent();
+    if (!storedConsent) {
+      setTimeout(showCookieBanner, 400);
+    }
+
+    if (cookieAccept) {
+      cookieAccept.addEventListener('click', () => {
+        saveConsent('granted');
+        applyConsent('granted');
+        hideCookieBanner();
+      });
+    }
+
+    if (cookieDecline) {
+      cookieDecline.addEventListener('click', () => {
+        saveConsent('denied');
+        applyConsent('denied');
+        hideCookieBanner();
+      });
+    }
+
+    if (openCookieSettings) {
+      openCookieSettings.addEventListener('click', () => {
+        showCookieBanner();
+      });
+    }
+  }
 });
